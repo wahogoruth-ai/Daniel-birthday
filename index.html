@@ -1,0 +1,122 @@
+import turtle
+import time
+
+# -----------------------------
+# SCREEN SETUP
+# -----------------------------
+screen = turtle.Screen()
+screen.setup(900, 700)
+screen.bgcolor("#0b1026")
+screen.title("Happy Birthday Daniel 🎂")
+
+t = turtle.Turtle()
+t.hideturtle()
+t.speed(0)
+
+# -----------------------------
+# HELPER FUNCTION
+# -----------------------------
+def write_center(text, y, size, style="normal"):
+    t.penup()
+    t.goto(0, y)
+    t.color("white")
+    t.write(text, align="center", font=("Arial", size, style))
+
+# -----------------------------
+# STARS ✨
+# -----------------------------
+stars = [
+    (-380, 270), (-300, 190), (-210, 290),
+    (210, 280), (310, 200), (390, 300),
+    (-400, 50), (400, 80), (-330, -100),
+    (330, -120)
+]
+
+for x, y in stars:
+    t.penup()
+    t.goto(x, y)
+    t.color("gold")
+    t.write("✦", align="center", font=("Arial", 18, "bold"))
+
+# -----------------------------
+# BIRTHDAY MESSAGE
+# -----------------------------
+write_center("🎉 HAPPY BIRTHDAY 🎉", 220, 34, "bold")
+
+t.penup()
+t.goto(0, 165)
+t.color("#ffd166")
+t.write("DANIEL ❤️", align="center",
+        font=("Arial", 40, "bold"))
+
+write_center("My Eldest Brother • My Role Model • My Person", 115, 18)
+
+# -----------------------------
+# PERSONAL MESSAGE
+# -----------------------------
+
+message = [
+    "Today I celebrate not just your birthday,",
+    "but the amazing person you are. ❤️",
+    "",
+    "You are more than just my eldest brother.",
+    "You are my role model, my encourager,",
+    "and one of the people I know I can always count on.",
+    "",
+    "When things go sideways, you're one of the first",
+    "people I find myself calling. 😂",
+    "Somehow, you always know what to say.",
+    "",
+    "Thank you for encouraging me when I doubt myself,",
+    "for believing in me even when I don't believe in myself,",
+    "and for always reminding me that I can do better",
+    "and become the person I'm meant to be.",
+    "",
+    "Your belief in me means more than I can explain.",
+    "I hope you know how deeply appreciated you are.",
+    "",
+    "You are genuinely the BEST brother ever. 🥹❤️",
+    "I am so blessed to have you in my life.",
+    "",
+    "May this new year of your life bring you",
+    "happiness, success, peace, and everything you deserve.",
+    "",
+    "Happy Birthday, Daniel! 🎂🎉❤️",
+    "I love you and I'm always rooting for you. 🥹"
+]
+
+y = 65
+
+for line in message:
+    t.penup()
+    t.goto(0, y)
+    t.color("white")
+    t.write(line, align="center",
+            font=("Arial", 14, "normal"))
+    y -= 22
+
+# -----------------------------
+# HEARTS ❤️
+# -----------------------------
+
+hearts = [(-250, -250), (250, -250), (-350, -220), (350, -220)]
+
+for x, y in hearts:
+    t.penup()
+    t.goto(x, y)
+    t.color("#ff4d6d")
+    t.write("♥", align="center",
+            font=("Arial", 28, "bold"))
+
+# -----------------------------
+# FINAL MESSAGE
+# -----------------------------
+
+t.penup()
+t.goto(0, -305)
+t.color("#ffd166")
+t.write("Forever grateful to call you my brother. ❤️",
+        align="center",
+        font=("Arial", 17, "italic"))
+
+turtle.done()
